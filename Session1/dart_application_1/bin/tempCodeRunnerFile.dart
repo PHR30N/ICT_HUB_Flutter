@@ -1,0 +1,13 @@
+int num = 2;
+  double d = 3.53;
+  String v1 = "V1";
+  bool istrue = false;
+  List<int> l10 = [532,56,12];
+  Map<int,dynamic> m10 =  {1:10,2:32,23:51};
+  var v3 = 13;
+  dynamic v2 = 38.21;
+  const int a1 = 31;
+  final double a2 = 42;
+  l10.add(5434);
+  l10.insert(3, 1);
+  print(l10);
