@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:session4/app_theme_state.dart';
+import 'app_theme_cubit.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
 
 class custom_text_form_field extends StatefulWidget {
   const custom_text_form_field(this.hintText, this.controller, this.button, this.suffixIcon);
@@ -16,7 +20,8 @@ class _custom_text_form_fieldState extends State<custom_text_form_field> {
 
   @override
   Widget build(BuildContext context) {
-    return TextFormField(
+    return BlocBuilder<AppThemeCubit, AppThemeState>(
+      builder: (context, state){return TextFormField(
       controller: widget.controller,
       validator: (value) {
         if (value == null || value.isEmpty) {
@@ -41,19 +46,19 @@ class _custom_text_form_fieldState extends State<custom_text_form_field> {
         labelStyle: TextStyle(),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(6),
-          borderSide: const BorderSide(),
+          borderSide: BorderSide(color: state.isDark? Colors.white:Colors.black),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(6),
-          borderSide: const BorderSide(),
+          borderSide: BorderSide(color: state.isDark? Colors.white:Colors.black),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(6),
-          borderSide: const BorderSide(),
+          borderSide: BorderSide(color: state.isDark? Colors.white:Colors.black),
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(6),
-          borderSide: const BorderSide(),
+          borderSide: BorderSide(color: state.isDark? Colors.white:Colors.black),
         ),
         suffixIcon: widget.button ? IconButton(
       icon: Icon(
@@ -69,5 +74,5 @@ class _custom_text_form_fieldState extends State<custom_text_form_field> {
       obscureText: widget.button ?isObscured:false,
   
     );
-  }  
-}
+  }  );
+}}
