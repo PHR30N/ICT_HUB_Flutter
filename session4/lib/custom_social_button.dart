@@ -9,7 +9,7 @@ class custom_social_button extends StatelessWidget {
       Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          border: Border.all(color: Colors.white),
+          border: Border.all(),
           borderRadius: BorderRadius.circular(12),
         ),
         child: Image.asset("assets/images/$image",

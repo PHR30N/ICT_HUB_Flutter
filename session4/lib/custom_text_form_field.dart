@@ -34,26 +34,26 @@ class _custom_text_form_fieldState extends State<custom_text_form_field> {
         }
         return null;
       },
-      style: TextStyle(color: Colors.white),
+      style: TextStyle(),
       decoration: InputDecoration(
         hintText: widget.hintText,
         
-        labelStyle: TextStyle(color: Colors.white),
+        labelStyle: TextStyle(),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(6),
-          borderSide: const BorderSide(color: Colors.white),
+          borderSide: const BorderSide(),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(6),
-          borderSide: const BorderSide(color: Colors.white),
+          borderSide: const BorderSide(),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(6),
-          borderSide: const BorderSide(color: Colors.white),
+          borderSide: const BorderSide(),
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(6),
-          borderSide: const BorderSide(color: Colors.white),
+          borderSide: const BorderSide(),
         ),
         suffixIcon: widget.button ? IconButton(
       icon: Icon(
