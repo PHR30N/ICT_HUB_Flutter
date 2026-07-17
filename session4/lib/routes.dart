@@ -1,5 +1,5 @@
 class Routes {
-  static final login_page = "login_page";
-  static final sign_up_page = "sign_up_page";
-  static final home_page = "home_page";
+  static final loginPage = "login_page";
+  static final signUpPage = "sign_up_page";
+  static final homePage = "home_page";
 }

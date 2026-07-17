@@ -8,26 +8,26 @@ class AppRouter {
   static final appRouter = GoRouter(
     initialLocation: "/",
     routes: [GoRoute(path: "/",
-    name: Routes.login_page,
+    name: Routes.loginPage,
     builder: (context,state){
       final password = state.uri.queryParameters["password"]??""; 
-      final email = state.uri.queryParameters["email"]??""; 
-    return login_page(email: email, password: password);},),
+      final username = state.uri.queryParameters["username"]??""; 
+    return LoginPage(username: username, password: password);},),
     
     
-    GoRoute(path: "/${Routes.sign_up_page}",
-    name: Routes.sign_up_page,
+    GoRoute(path: "/${Routes.signUpPage}",
+    name: Routes.signUpPage,
     builder: (context,state){
       final password = state.uri.queryParameters["password"]??""; 
-      final email = state.uri.queryParameters["email"]??""; 
-    return sign_up_page(email: email, password: password);},),
+      final username = state.uri.queryParameters["username"]??""; 
+    return SignUpPage(username: username, password: password);},),
     
-    GoRoute(path: "/${Routes.home_page}",
-    name: Routes.home_page,
+    GoRoute(path: "/${Routes.homePage}",
+    name: Routes.homePage,
     builder: (context,state){
       final password = state.uri.queryParameters["password"]??""; 
-      final email = state.uri.queryParameters["email"]??""; 
-    return home_page(email: email, password: password);},),
+      final username = state.uri.queryParameters["username"]??""; 
+    return HomePage(username: username , password: password);},),
     ],
   );
 }

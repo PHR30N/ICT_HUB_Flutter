@@ -13,12 +13,14 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    
     return BlocProvider(
       create: (context) => AppThemeCubit(),
       child: BlocBuilder<AppThemeCubit, AppThemeState>(
         builder: (context, state) {
           return MaterialApp.router(
-      title: 'Flutter Demo',
+            debugShowCheckedModeBanner: false,
+      title: 'E-commerce App',
       theme: state.isDark ? ThemeData.dark() : ThemeData.light(),
       routerConfig: AppRouter.appRouter,
     );

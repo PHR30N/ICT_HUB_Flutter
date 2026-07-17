@@ -4,18 +4,19 @@ import 'app_theme_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 
-class custom_text_form_field extends StatefulWidget {
-  const custom_text_form_field(this.hintText, this.controller, this.button, this.suffixIcon);
+class CustomTextFormField extends StatefulWidget {
+  const CustomTextFormField({required this.hintText, required this.controller, required this.button, this.suffixIcon,required this.borderColor});
   final String hintText;
   final TextEditingController controller;
   final Widget? suffixIcon;
   final bool button;
+  final Color borderColor;
 
   @override
-  State<custom_text_form_field> createState() => _custom_text_form_fieldState();
+  State<CustomTextFormField> createState() => CustomTextFormFieldState();
 }
 
-class _custom_text_form_fieldState extends State<custom_text_form_field> {
+class CustomTextFormFieldState extends State<CustomTextFormField> {
   bool isObscured= true;
 
   @override
@@ -32,11 +33,6 @@ class _custom_text_form_fieldState extends State<custom_text_form_field> {
             return "Password must be at least 8 characters";
           }
         } 
-        else {
-          if (!value.contains('@')) {
-            return "Please enter a valid email address (@)";
-          }
-        }
         return null;
       },
       style: TextStyle(),

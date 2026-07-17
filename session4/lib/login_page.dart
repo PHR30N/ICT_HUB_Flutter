@@ -8,65 +8,45 @@ import 'package:session4/custom_text_form_field.dart';
 import 'package:session4/custom_transition.dart';
 import 'package:session4/routes.dart';
 
-class login_page extends StatefulWidget {
-  const login_page({super.key, required this.email, required this.password});
-  final String email;
+class LoginPage extends StatefulWidget {
+  const LoginPage({super.key, required this.username, required this.password});
+  final String username;
   final String password;
   @override
-  State<login_page> createState() => _login_pageState();
+  State<LoginPage> createState() => LoginPageState();
 }
-class _login_pageState extends State<login_page> {
-  late final TextEditingController email_controller;
-  late final TextEditingController password_controller;
+class LoginPageState extends State<LoginPage> {
+  late final TextEditingController usernameController;
+  late final TextEditingController passwordController;
   final formKey = GlobalKey<FormState>();
-  final emailKey = GlobalKey<FormState>();
-  final passwordKey = GlobalKey<FormState>();
-
   @override
   void initState() {
     super.initState();
-    email_controller = TextEditingController(text:widget.email);
-    password_controller = TextEditingController(text:widget.password);
+    usernameController = TextEditingController(text:widget.username);
+    passwordController = TextEditingController(text:widget.password);
+    
 
   }
 
-  // @override
-  // void dispose() {
-  //   email_controller.dispose();
-  //   password_controller.dispose();
-  //   super.dispose();
-  // }
-
-  @override
-  didChangeDependencies() {
-    super.didChangeDependencies();
-  }
-
-  @override
-  void didUpdateWidget(covariant login_page oldWidget) {
-    super.didUpdateWidget(oldWidget);
-  }
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<AppThemeCubit, AppThemeState>(
-      builder: (context, state) {return Scaffold(
+      builder: (context, state) {
+        Color borderColor = state.isDark ? Colors.white : Colors.black;
+        return Scaffold(
+        appBar: AppBar(
+            title: const Text('E-commerce App'),
+            actions: [
+              Switch(value: state.isDark, onChanged: (value){context.read<AppThemeCubit>().toggleTheme();}),
+            ],
+          ),
       body: Center(
         child: SingleChildScrollView(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start ,
             
             children: [
-                Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              Switch(value: state.isDark, onChanged: (value){context.read<AppThemeCubit>().toggleTheme();}),
-            ],
-          ),
-                ),
-              
               Padding
               (
                 padding: EdgeInsets.all(8),
@@ -78,9 +58,15 @@ class _login_pageState extends State<login_page> {
                       alignment: Alignment.topCenter,),
                       const Text("Welcome back!",style: TextStyle(fontSize: 30),),
                       Container(height: 50),
-                      Form(key:emailKey,child: custom_text_form_field("Email",email_controller,false,IconButton(onPressed: () {},icon: const Icon(Icons.visibility)))),
-                      Container(height: 20),
-                      Form(key:passwordKey,child: custom_text_form_field("Password",password_controller,true,IconButton(onPressed: () {},icon: const Icon(Icons.visibility)))),
+                      Form(
+                        key: formKey,
+                        child: Column(
+                        children: [
+                          CustomTextFormField(hintText: "Username", controller: usernameController, button: false, suffixIcon: IconButton(onPressed: () {}, icon: const Icon(Icons.visibility)), borderColor: borderColor ),
+                          Container(height: 20),
+                          CustomTextFormField(hintText: "Password", controller: passwordController, button: true, suffixIcon: IconButton(onPressed: () {}, icon: const Icon(Icons.visibility)), borderColor: borderColor ),
+                        ],
+                      )),
                       Container(height: 80),
                       Container(
                         width: 350,
@@ -88,10 +74,13 @@ class _login_pageState extends State<login_page> {
                         color: Colors.blue,
                         borderRadius: BorderRadius.circular(10), 
                         ),
-                        child: TextButton.icon(onPressed: (){if (passwordKey.currentState!.validate() && emailKey.currentState!.validate()) {
-                          context.replaceNamed(Routes.home_page,
-                              queryParameters: {"email": email_controller.text,
-                              "password":password_controller.text});}},
+                        child: TextButton.icon(onPressed: (){
+                          if (formKey.currentState!.validate()) {
+                            context.pushNamed(Routes.homePage,
+                              queryParameters: {"username": usernameController.text,
+                              "password":passwordController.text});
+                              }
+                              },
                               label: Text("Login",style: TextStyle(fontSize: 18,fontWeight: FontWeight.bold),),))
                         ,
                       Container(height: 20),
@@ -108,23 +97,26 @@ class _login_pageState extends State<login_page> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          custom_social_button(
-                            image: 'image2.png', 
+                          CustomSocialButton(
+                            image: 'image2.png',
+                            borderColor: borderColor,
                           ),
                           const SizedBox(width: 20), 
-                          custom_social_button(
+                          CustomSocialButton(
                             image: 'image3.png', 
+                            borderColor: borderColor,
                           ),
                           const SizedBox(width: 20),
-                          custom_social_button(
+                          CustomSocialButton(
                             image: 'image4.png', 
+                            borderColor: borderColor,
                           ),
                         ],
                       ),
           
                       Container(height: 50),
                       
-                      custom_transition(email: email_controller,password:password_controller, page_name: "login"), 
+                      CustomTransition(username: usernameController,password:passwordController, pageName: "login"), 
                       
                     ],
                   ),

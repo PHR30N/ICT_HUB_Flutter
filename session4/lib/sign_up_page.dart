@@ -9,66 +9,58 @@ import 'package:session4/routes.dart';
 
 
 
-class sign_up_page extends StatefulWidget {
-  const sign_up_page({super.key, required this.email, required this.password});
-  final String email;
+class SignUpPage extends StatefulWidget {
+  const SignUpPage({super.key, required this.username, required this.password});
+  final String username;
   final String password;
   @override
-  State<sign_up_page> createState() => _sign_up_pageState();
+  State<SignUpPage> createState() => _SignUpPageState();
 }
-class _sign_up_pageState extends State<sign_up_page> {
-  late final TextEditingController name_controller;
-  late final TextEditingController email_controller;
-  late final TextEditingController password_controller;
+class _SignUpPageState extends State<SignUpPage> {
+  late final TextEditingController usernameController;
+  late final TextEditingController emailController;
+  late final TextEditingController passwordController;
   final formKey = GlobalKey<FormState>();
-  final nameKey = GlobalKey<FormState>();
-  final emailKey = GlobalKey<FormState>();
-  final passwordKey = GlobalKey<FormState>();
 
   @override
   void initState() {
     super.initState();
-    name_controller = TextEditingController();
-    email_controller = TextEditingController(text: widget.email);
-    password_controller = TextEditingController(text: widget.password);
+    usernameController = TextEditingController(text: widget.username);
+    emailController = TextEditingController();
+    passwordController = TextEditingController(text: widget.password);
 
-  }
-
-  @override
-  didChangeDependencies() {
-    super.didChangeDependencies();
-  }
-
-  @override
-  void didUpdateWidget(covariant sign_up_page oldWidget) {
-    super.didUpdateWidget(oldWidget);
   }
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<AppThemeCubit, AppThemeState>(
       builder: (context, state){
+        Color borderColor = state.isDark ? Colors.white : Colors.black;
         return Scaffold(
+          appBar: AppBar(
+            title: const Text('E-commerce App'),
+            actions: [
+              Switch(value: state.isDark, onChanged: (value){context.read<AppThemeCubit>().toggleTheme();}),
+            ],
+          ),
       body: Center(
         child: SingleChildScrollView(
           child: Column(
             children: [
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          Switch(value: state.isDark, onChanged: (value){context.read<AppThemeCubit>().toggleTheme();}),
-                        ],)),
-          
                         Image.asset("assets/images/image1.png",
                       alignment: Alignment.topCenter,),
                       const Text("Sign Up!",style: TextStyle(fontSize: 30),),
-                        Form(key:nameKey,child: custom_text_form_field("Name",name_controller,false,IconButton(onPressed: () {},icon: const Icon(Icons.visibility)))),
-                        Container(height: 20),
-                        Form(key:emailKey,child: custom_text_form_field("Email",email_controller,false,IconButton(onPressed: () {},icon: const Icon(Icons.visibility)))),
-                        Container(height: 20),
-                        Form(key:passwordKey,child: custom_text_form_field("Password",password_controller,true,IconButton(onPressed: () {},icon: const Icon(Icons.visibility)))),
+                      Form(
+                        key: formKey,
+                        child: Column(
+                        children: [
+                          CustomTextFormField(hintText: "Name", controller: usernameController, button: false, suffixIcon: IconButton(onPressed: () {}, icon: const Icon(Icons.visibility)), borderColor: borderColor),
+                          Container(height: 20),
+                          CustomTextFormField(hintText: "Email", controller: emailController, button: false, suffixIcon: IconButton(onPressed: () {}, icon: const Icon(Icons.visibility)), borderColor: borderColor),
+                          Container(height: 20),
+                          CustomTextFormField(hintText: "Password", controller: passwordController, button: true, suffixIcon: IconButton(onPressed: () {}, icon: const Icon(Icons.visibility)), borderColor: borderColor)
+                      ],
+                      )),
                         Container(height: 80),
                         Container(
                           width: 350,
@@ -76,13 +68,15 @@ class _sign_up_pageState extends State<sign_up_page> {
                             color: Colors.blue,
                           borderRadius: BorderRadius.circular(10), 
                           ),
-                          child: TextButton.icon(onPressed: (){if (passwordKey.currentState!.validate() && emailKey.currentState!.validate()) {
-                            context.replaceNamed(Routes.home_page,
-                              queryParameters: {"email": email_controller.text,"password":password_controller.text});
-                          }}, 
+                          child: TextButton.icon(onPressed: (){
+                            if (formKey.currentState!.validate()) {
+                            context.replaceNamed(Routes.homePage,
+                              queryParameters: {"username": usernameController.text,"password":passwordController.text});
+                          }
+                          }, 
                           label: Text("Sign Up",style: TextStyle(fontSize: 18,fontWeight: FontWeight.bold),),),),
                         Container(height: 20),
-                        custom_transition(email: email_controller,password:password_controller, page_name: "sign up"),
+                        CustomTransition(username: emailController,password:passwordController, pageName: "sign up"),
                           
               ],
           ),
