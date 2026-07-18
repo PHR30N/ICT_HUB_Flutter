@@ -68,6 +68,7 @@ class _HomePageState extends State<HomePage> {
                             ),
                             child: Container(
                               decoration: BoxDecoration(
+                                color: Colors.grey[850],
                                 borderRadius: BorderRadius.circular(15),
                                 border: Border.all(color: borderColor),
                               ),
