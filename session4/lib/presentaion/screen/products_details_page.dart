@@ -15,7 +15,7 @@ class _ProductsDetailsPageState extends State<ProductsDetailsPage> {
   void increment(){setState(() {
     counter++;
   });}
-  void decrement(){setState(){counter--;}}
+  void decrement(){setState((){counter--;});}
   @override
   initState() {
     super.initState();
@@ -95,9 +95,18 @@ class _ProductsDetailsPageState extends State<ProductsDetailsPage> {
                           Container(
                             width: 40,
                             height: 20,
-                            decoration: BoxDecoration(color: Colors.blue),
+                            decoration: BoxDecoration(color: Colors.blue[500],
+                            borderRadius: BorderRadius.circular(10),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.blue.withOpacity(0.3),
+                                blurRadius: 6,
+                                offset: const Offset(0, 2),
+                              ),
+                            ],),
+                            
                           
-                          child: Text(counter.toString(),style: TextStyle(color: Colors.white),),
+                          child: Center(child: Text(counter.toString(),style: TextStyle(color: Colors.white),)),
                           ),
                           IconButton(
                             onPressed: () =>increment(),
