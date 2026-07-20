@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:session4/app_theme_state.dart';
-import 'app_theme_cubit.dart';
+import 'package:session4/presentaion/cubit/app_theme_state.dart';
+import '../../presentaion/cubit/app_theme_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 

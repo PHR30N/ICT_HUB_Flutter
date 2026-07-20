@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:session4/app_theme_cubit.dart';
-import 'package:session4/app_theme_state.dart';
-import 'package:session4/custom_text_form_field.dart';
-import 'package:session4/custom_transition.dart';
-import 'package:session4/routes.dart';
+import 'package:session4/presentaion/cubit/app_theme_cubit.dart';
+import 'package:session4/presentaion/cubit/app_theme_state.dart';
+import 'package:session4/core/widgets/custom_text_form_field.dart';
+import 'package:session4/core/widgets/custom_transition.dart';
+import 'package:session4/app/routing/routes.dart';
 
 
 

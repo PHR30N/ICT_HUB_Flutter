@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:session4/routes.dart';
+import 'package:session4/app/routing/routes.dart';
 
 class CustomTransition extends StatelessWidget {
   CustomTransition({required this.username, required this.pageName, required this.password});

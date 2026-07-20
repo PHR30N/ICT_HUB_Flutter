@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:session4/app_router.dart';
-import 'package:session4/app_theme_cubit.dart';
-import 'package:session4/app_theme_state.dart';
+import 'package:session4/app/routing/app_router.dart';
+import 'package:session4/presentaion/cubit/app_theme_cubit.dart';
+import 'package:session4/presentaion/cubit/app_theme_state.dart';
 
 void main() {
   runApp(const MyApp());

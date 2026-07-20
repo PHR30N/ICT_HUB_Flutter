@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:session4/app_theme_cubit.dart';
-import 'package:session4/app_theme_state.dart';
-import 'package:session4/routes.dart';
+import 'package:session4/presentaion/cubit/app_theme_cubit.dart';
+import 'package:session4/presentaion/cubit/app_theme_state.dart';
+import 'package:session4/app/routing/routes.dart';
 
 class CustomSocialButton extends StatelessWidget {
   CustomSocialButton({required this.image, required this.borderColor});
